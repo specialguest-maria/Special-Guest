@@ -728,9 +728,18 @@ a {
     width: 100%;
   }
   
+  /* Scrollable (scrollbar hidden) so tablets can swipe; arrows still drive it on desktop */
   .collage-scroll-view {
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
     width: 100%;
+  }
+
+  .collage-scroll-view::-webkit-scrollbar {
+    display: none;
   }
   
   .carousel-track {
